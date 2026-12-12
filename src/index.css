@@ -1,0 +1,357 @@
+@import 'tailwindcss';
+
+/* Colours: change brand, accent and off here and the whole site follows.
+   Sapphire (in use)  brand #0d2c5e  accent #d4ac5a  off #f7f6f2
+   Emerald            brand #0f3b34  accent #e6b07a  off #f8f5ef
+   Burgundy           brand #4a1526  accent #e8b48c  off #faf6f2
+   Deep teal          brand #143f4a  accent #f0936b  off #f8f5f0 */
+@theme {
+  --color-off: #f7f6f2;
+  --color-brand: #0d2c5e;
+  --color-accent: #d4ac5a;
+  --color-ink: #1a1a1a;
+  --color-muted: #646b78;
+  --color-placeholder: #e4e6ea;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --default-transition-duration: 600ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-[15px] leading-[1.8] font-light text-ink antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 4px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+/* Uppercase, widely spaced serif used for every heading. */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+}
+
+/* Small tracked sans used for labels, specs and buttons. */
+@utility label {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.6;
+}
+
+/* Tracking leaves a gap after the last letter; this re-centres the line. */
+@utility optical-center {
+  text-align: center;
+  padding-left: 0.2em;
+}
+
+/* Cormorant defaults to old-style figures; prices and stats need lining ones. */
+@utility figures {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@utility section-y {
+  padding-block: 64px;
+  @media (width >= 64rem) {
+    padding-block: 120px;
+  }
+}
+
+@utility gutter {
+  padding-inline: 24px;
+  @media (width >= 64rem) {
+    padding-inline: 64px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-brand) 45%, transparent);
+  background: transparent;
+  padding-block: 10px;
+  font-size: 16px;
+  transition: border-color 600ms ease-out;
+  &:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    box-shadow: 0 1px 0 var(--color-brand);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Letter-by-letter headings */
+.letters-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.letter {
+  display: inline-block;
+  transform: translateY(125%);
+  transition: transform 900ms var(--ease-slow) var(--delay);
+}
+.letters.is-in .letter {
+  transform: none;
+}
+
+/* Curtain reveal for images: the frame opens while the photo settles */
+.wipe-inner {
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1200ms var(--ease-slow) var(--delay);
+}
+.wipe[data-from='right'] > .wipe-inner {
+  clip-path: inset(0 0 0 100%);
+}
+.wipe[data-from='bottom'] > .wipe-inner {
+  clip-path: inset(100% 0 0 0);
+}
+.wipe.is-in > .wipe-inner {
+  clip-path: inset(0);
+}
+.wipe-inner > * {
+  scale: 1.18;
+  transition: scale 1800ms var(--ease-slow) var(--delay);
+}
+.wipe.is-in > .wipe-inner > * {
+  scale: 1;
+}
+
+/* Details beside each listing arrive one line at a time */
+.stagger > div > *,
+.stagger-soft > * {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 700ms ease-out var(--lag, 0ms),
+    translate 900ms var(--ease-slow) var(--lag, 0ms);
+}
+.stagger.is-in > div > *,
+.stagger-soft.is-in > * {
+  opacity: 1;
+  translate: 0 0;
+}
+.stagger > div > :nth-child(1) { --lag: 250ms; }
+.stagger > div > :nth-child(2) { --lag: 350ms; }
+.stagger > div > :nth-child(3) { --lag: 450ms; }
+.stagger > div > :nth-child(4) { --lag: 550ms; }
+.stagger > div > :nth-child(5) { --lag: 620ms; }
+.stagger > div > :nth-child(6) { --lag: 690ms; }
+.stagger > div > :nth-child(7) { --lag: 780ms; }
+.stagger-soft > :nth-child(2) { --lag: 250ms; }
+.stagger-soft > :nth-child(3) { --lag: 400ms; }
+.stagger-soft > :nth-child(5) { --lag: 550ms; }
+.stagger-soft > :nth-child(6) { --lag: 650ms; }
+.stagger-soft > :nth-child(7) { --lag: 750ms; }
+
+/* Form lines draw themselves across */
+.form-draw .field {
+  border-bottom-color: transparent;
+  background: linear-gradient(color-mix(in srgb, var(--color-brand) 45%, transparent), color-mix(in srgb, var(--color-brand) 45%, transparent)) left bottom / 0 1px no-repeat;
+  transition: background-size 1400ms var(--ease-slow) 250ms;
+}
+.is-in .form-draw .field {
+  background-size: 100% 1px;
+}
+.form-draw .field:focus {
+  border-bottom-color: var(--color-brand);
+}
+
+/* Gold name tags unroll after the portrait appears */
+.tag-unroll {
+  clip-path: inset(0 50%);
+  transition: clip-path 700ms ease-out 900ms;
+}
+.is-in .tag-unroll {
+  clip-path: inset(0);
+}
+
+/* Button colour sweeps in from the left and leaves to the right */
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-fill::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 600ms ease-out;
+}
+@media (hover: hover) {
+  .btn-fill:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Testimonial words arrive one by one on the active slide */
+.quote-word {
+  opacity: 0.12;
+  transition: opacity 300ms ease-out;
+}
+.is-in .quote-active .quote-word {
+  opacity: 1;
+  transition: opacity 700ms ease-out var(--delay);
+}
+
+/* Opening film (src/Film.jsx drives the movement) */
+.film {
+  background: color-mix(in srgb, var(--color-brand) 42%, black);
+}
+.film-other {
+  opacity: var(--others, 0);
+}
+.film-end > * {
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+.film-end-on > * {
+  opacity: 1;
+}
+.film-line {
+  transform: scaleX(0);
+  transition:
+    transform 900ms var(--ease-slow),
+    opacity 100ms;
+}
+.film-end-on > .film-line {
+  transform: none;
+}
+/* The hero waits behind the film and starts when it lifts. */
+:root[data-film-on] :is(.hero-settle, .hero-rise, .hero-line-x, .hero-line-y, .hero-play .letter) {
+  animation-play-state: paused;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes letter-in {
+  from {
+    transform: translateY(125%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.2;
+  }
+}
+
+.hero-play .letter {
+  animation: letter-in 1100ms var(--ease-slow) var(--delay) both;
+}
+.hero-settle {
+  animation: settle 6000ms var(--ease-slow) both;
+}
+.hero-rise {
+  animation: fade-up 900ms ease-out var(--delay) both;
+}
+.hero-line-x {
+  animation: grow-x 1500ms var(--ease-slow) 500ms both;
+}
+.hero-line-y {
+  animation: grow-y 1500ms var(--ease-slow) 500ms both;
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--color-brand) 60%, transparent);
+}
+dialog[open] {
+  animation: fade-up 600ms ease-out;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+  .reveal,
+  .letter,
+  .quote-word {
+    opacity: 1;
+    transform: none;
+  }
+  .stagger > div > *,
+  .stagger-soft > * {
+    opacity: 1;
+    translate: none;
+  }
+  .wipe > .wipe-inner,
+  .tag-unroll {
+    clip-path: none;
+  }
+  .wipe-inner > * {
+    scale: 1;
+  }
+}
