@@ -35,20 +35,20 @@ export default function Navbar() {
 
   const solid = scrolled && !open
   return (
-    <header ref={bar} className={`fixed inset-x-0 top-0 z-40 transition-colors ${solid ? 'bg-white text-brand' : 'on-dark text-white'}`}>
-      <div className={`gutter relative z-10 flex items-center justify-between transition-[height] xl:grid xl:grid-cols-[1fr_auto_1fr] ${scrolled ? 'h-[72px]' : 'h-[72px] lg:h-24'}`}>
-        <a href="#top" onClick={() => setOpen(false)} className="display justify-self-start text-lg font-normal whitespace-nowrap lg:text-xl">
+    <header ref={bar} className={`fixed inset-x-0 top-0 z-40 transition-colors ${solid ? 'bg-night/90 backdrop-blur-md' : ''}`}>
+      <div className={`gutter relative z-10 flex items-center justify-between transition-[height] ${scrolled ? 'h-[72px]' : 'h-[72px] lg:h-24'}`}>
+        <a href="#top" onClick={() => setOpen(false)} className="display text-2xl whitespace-nowrap lg:text-[1.7rem]">
           {agent.name}
         </a>
-        <nav aria-label="Main" className="hidden gap-9 xl:flex">
+        <nav aria-label="Main" className="mr-10 ml-auto hidden gap-8 xl:flex">
           {nav.map(([text, href]) => (
             <a key={href} href={href} className="label group py-3">
               <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] group-hover:bg-[length:100%_1px]">{text}</span>
             </a>
           ))}
         </nav>
-        <Button href="#contact" variant={solid ? 'accent' : 'accentOnDark'} className="justify-self-end max-xl:hidden">
-          Book a Call
+        <Button href="#contact" variant="accent" className="max-xl:hidden">
+          Book a call
         </Button>
         <button
           type="button"
@@ -69,17 +69,17 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         inert={!open}
-        className={`gutter fixed inset-0 flex h-dvh flex-col justify-between overflow-y-auto bg-brand pt-28 pb-10 text-white transition-[opacity,visibility] xl:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+        className={`gutter fixed inset-0 flex h-dvh flex-col justify-between overflow-y-auto bg-raised pt-28 pb-10 text-white transition-[opacity,visibility] xl:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
       >
         <nav aria-label="Mobile" className="flex flex-col gap-5">
           {nav.map(([text, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="display py-1 text-2xl">
+            <a key={href} href={href} onClick={() => setOpen(false)} className="display py-1 text-4xl">
               {text}
             </a>
           ))}
         </nav>
-        <Button href="#contact" variant="accentOnDark" onClick={() => setOpen(false)} className="mt-10 self-start">
-          Book a Call
+        <Button href="#contact" variant="accent" onClick={() => setOpen(false)} className="mt-10 self-start">
+          Book a call
         </Button>
       </div>
     </header>

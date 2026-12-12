@@ -17,6 +17,7 @@ import Footer from './sections/Footer.jsx'
 export default function App() {
   const [message, setMessage] = useState('')
   const [film, setFilm] = useState(autoplayFilm)
+  const [run, setRun] = useState(0)
   const [covered, setCovered] = useState(film)
   const suggested = useRef('')
 
@@ -26,6 +27,7 @@ export default function App() {
 
   function replay() {
     scrollTo({ top: 0, behavior: 'instant' })
+    setRun((n) => n + 1)
     setCovered(true)
     setFilm(true)
   }
@@ -47,7 +49,7 @@ export default function App() {
       <div inert={covered}>
       <Navbar />
       <main>
-        <Hero key={covered ? 'covered' : 'open'} onReplay={replay} />
+        <Hero key={run} covered={covered} onReplay={replay} />
         <Listings onEnquire={enquire} />
         <Projects onEnquire={enquire} />
         <About />

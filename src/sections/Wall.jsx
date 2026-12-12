@@ -86,7 +86,7 @@ function useScene() {
 export default function Wall() {
   const ref = useScene()
   return (
-    <section aria-label="Book a call" className="bg-white motion-safe:h-[320vh]">
+    <section aria-label="Book a call" className="bg-night motion-safe:h-[320vh]">
       <div ref={ref} className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
         <div data-plane aria-hidden="true" className="flex shrink-0 items-center gap-2.5 lg:gap-4">
           {SHAPES.map((shapes, c) => (
@@ -105,11 +105,10 @@ export default function Wall() {
           ))}
         </div>
 
-        <div data-title className="on-dark absolute inset-x-6 mx-auto max-w-[760px] bg-brand px-6 py-12 text-center text-white sm:px-14 lg:py-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-3 border border-accent/70 lg:inset-4" />
-          <Heading text={agent.name} className="optical-center text-[clamp(1.6rem,4vw,3.25rem)]" />
+        <div data-title className="on-dark absolute inset-x-6 mx-auto max-w-[760px] bg-raised px-6 py-12 text-center text-white sm:px-14 lg:py-16">
+          <Heading text={agent.name} className="text-center text-[clamp(2.3rem,5vw,4.25rem)]" />
           <p className="mx-auto mt-4 max-w-[40ch] text-white/85">Your next home may not be listed yet. Let’s talk about what you are looking for.</p>
-          <Button href="#enquiry" variant="accentOnDark" className="mt-8">Book a Call</Button>
+          <Button href="#enquiry" variant="accent" className="mt-8">Book a call</Button>
         </div>
       </div>
     </section>

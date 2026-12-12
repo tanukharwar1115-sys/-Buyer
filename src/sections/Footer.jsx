@@ -4,11 +4,11 @@ import { Letters, Socials, useInView } from '../ui.jsx'
 export default function Footer() {
   const name = useInView()
   return (
-    <footer className="on-dark border-t border-white/20 bg-brand text-white">
+    <footer className="border-t border-ivory/15 bg-night text-white">
       <div className="gutter py-16 lg:py-20">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <a href="#top" className="display text-2xl">{agent.name}</a>
+            <a href="#top" className="display text-3xl">{agent.name}</a>
             <p className="mt-2 text-[13px] text-white/75">{agent.licence}</p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 sm:flex sm:flex-wrap">
@@ -18,7 +18,7 @@ export default function Footer() {
           </nav>
           <Socials items={socials} />
         </div>
-        <p ref={name} aria-hidden="true" className="letters display optical-center mt-16 text-[clamp(1.25rem,6.6vw,7rem)] leading-none whitespace-nowrap text-accent/35 lg:mt-24">
+        <p ref={name} aria-hidden="true" className="letters display text-center mt-16 text-[clamp(2.6rem,13.4vw,14rem)] leading-none whitespace-nowrap text-accent lg:mt-24">
           <Letters text={agent.name} step={60} />
         </p>
         <p className="mt-16 text-xs text-white/70">© {new Date().getFullYear()} {agent.name}. All rights reserved. {demoNotice}</p>

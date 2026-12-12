@@ -179,10 +179,8 @@ export function Arrow({ className = '' }) {
 }
 
 const variants = {
-  accent: 'border-accent bg-accent text-brand before:bg-brand hover:border-brand hover:text-white',
-  accentOnDark: 'border-accent bg-accent text-brand before:bg-white hover:border-white',
-  outline: 'border-brand text-brand before:bg-brand hover:text-white',
-  light: 'border-white/70 text-white before:bg-white hover:text-brand',
+  accent: 'border-accent bg-accent text-night before:bg-ivory hover:border-ivory',
+  outline: 'border-ivory/45 text-ivory before:bg-ivory hover:text-night',
 }
 
 export function Button({ variant = 'outline', href, className = '', children, ...rest }) {
@@ -191,7 +189,7 @@ export function Button({ variant = 'outline', href, className = '', children, ..
     <Tag
       href={href}
       type={href ? undefined : 'button'}
-      className={`group/btn btn-fill label inline-flex min-h-12 items-center justify-center gap-4 rounded-full border px-7 whitespace-nowrap transition-colors ${variants[variant]} ${className}`}
+      className={`group/btn btn-fill label inline-flex min-h-12 items-center justify-center gap-4 rounded-[3px] border px-6 whitespace-nowrap transition-colors ${variants[variant]} ${className}`}
       {...rest}
     >
       {children}
@@ -217,7 +215,7 @@ export function Socials({ items, className = '' }) {
             target="_blank"
             rel="noreferrer"
             aria-label={name}
-            className="flex size-11 items-center justify-center rounded-full border border-accent bg-accent text-brand transition-colors hover:bg-transparent hover:text-current"
+            className="flex size-11 items-center justify-center rounded-[3px] border border-accent bg-accent text-night transition-colors hover:bg-transparent hover:text-current"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               {icons[name]}

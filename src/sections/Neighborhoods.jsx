@@ -1,44 +1,40 @@
+import { useState } from 'react'
 import { agent, neighborhoods } from '../content.js'
-import { Heading, Photo, Reveal, useScrollEffect } from '../ui.jsx'
+import { Arrow, Heading, Photo, Reveal } from '../ui.jsx'
 
-// Editorial placement: each card has its own width, offset and colour block.
-const layout = [
-  { card: 'lg:col-span-7', ratio: 'lg:aspect-[7/5]', block: '-left-6 -bottom-6 lg:-left-16 lg:-bottom-10 right-1/3 top-1/3' },
-  { card: 'lg:col-span-4 lg:col-start-9 lg:mt-40', ratio: 'lg:aspect-[4/5]', block: '-right-6 -top-6 lg:-right-16 lg:-top-10 left-1/3 bottom-1/3' },
-  { card: 'lg:col-span-4 lg:col-start-2 lg:-mt-4', ratio: 'lg:aspect-[4/5]', block: '-left-6 -top-6 lg:-left-10 lg:-top-10 right-1/3 bottom-1/3' },
-  { card: 'lg:col-span-6 lg:col-start-7 lg:mt-28', ratio: 'lg:aspect-[7/5]', block: '-right-6 -bottom-6 lg:-right-16 lg:-bottom-10 left-1/3 top-1/3' },
-]
-
-// The blocks drift against the photos as you scroll, which gives the layers depth.
-const float = (el, p) => {
-  el.style.transform = `translate3d(0, ${(p * (innerWidth < 1024 ? 20 : 56)).toFixed(1)}px, 0)`
-}
-const NavyBlock = ({ className }) => <div ref={useScrollEffect(float)} aria-hidden="true" className={`absolute bg-brand ${className}`} />
-
+/* Tall panels side by side; the one you point at opens up. Stacked on phones. */
 export default function Neighborhoods({ onEnquire }) {
+  const [open, setOpen] = useState(0)
   return (
-    <section id="neighborhoods" className="section-y overflow-hidden bg-off">
-      <div className="gutter mx-auto max-w-[1440px]">
-        <div className="mb-16 lg:mb-24">
-          <Heading text="Neighborhoods" className="text-[clamp(1.25rem,3.6vw,2.75rem)] text-brand" />
-          <Reveal as="p" delay={300} className="mt-3 max-w-[48ch] text-muted">The parts of {agent.city} we know street by street.</Reveal>
-        </div>
-        <ul className="grid gap-16 sm:gap-20 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-16">
+    <section id="neighborhoods" className="section-y bg-raised">
+      <div className="gutter mb-10 flex flex-col gap-5 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+        <Heading text="Neighborhoods" className="text-[clamp(2.6rem,6.4vw,5.5rem)]" />
+        <p className="max-w-[34ch] text-muted lg:pb-3 lg:text-right">The parts of {agent.city} we know street by street.</p>
+      </div>
+      <Reveal className="gutter">
+        <ul className="flex flex-col gap-3 lg:h-[72vh] lg:min-h-[480px] lg:flex-row">
           {neighborhoods.map((n, i) => (
-            <Reveal as="li" key={n.name} className={`relative lg:self-start ${layout[i % 4].card}`}>
-              <NavyBlock className={layout[i % 4].block} />
-              <button type="button" onClick={() => onEnquire(`I am looking for a home in ${n.name}.`)} className="group relative block w-full text-left" aria-label={`${n.name}: enquire about homes here`}>
-                <Photo id={n.image} alt="" sizes="(min-width: 64rem) 55vw, 100vw" className={`aspect-[4/3] ${layout[i % 4].ratio}`} />
-                {/* Always visible on touch screens, revealed on hover or focus elsewhere. */}
-                <span className="absolute inset-x-0 bottom-0 block bg-brand/85 px-6 py-5 text-white transition-[opacity,translate] lg:px-8 lg:py-6 [@media(hover:hover)]:translate-y-4 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:translate-y-0 [@media(hover:hover)]:group-focus-visible:opacity-100">
-                  <span className="display block text-xl lg:text-2xl">{n.name}</span>
-                  <span className="mt-1 block text-white/80">{n.note}</span>
+            <li key={n.name} className={`min-w-0 transition-[flex-grow] duration-[900ms] lg:basis-0 ${i === open ? 'lg:grow-[4]' : 'lg:grow'}`}>
+              <button
+                type="button"
+                onMouseEnter={() => setOpen(i)}
+                onFocus={() => setOpen(i)}
+                onClick={() => onEnquire(`I am looking for a home in ${n.name}.`)}
+                aria-label={`${n.name}: enquire about homes here`}
+                className="group relative block h-64 w-full overflow-hidden text-left lg:h-full"
+              >
+                <Photo id={n.image} alt="" sizes="(min-width: 64rem) 60vw, 100vw" className="!absolute inset-0" />
+                <span className={`absolute inset-0 bg-night transition-opacity ${i === open ? 'opacity-25' : 'opacity-25 lg:opacity-55'}`} />
+                <span className={`absolute inset-x-0 bottom-0 p-6 transition-opacity lg:w-[420px] lg:p-8 ${i === open ? '' : 'lg:opacity-0'}`}>
+                  <span className="display block text-4xl lg:text-5xl">{n.name}</span>
+                  <span className="mt-2 flex items-center gap-4">{n.note} <Arrow /></span>
                 </span>
+                <span aria-hidden="true" className={`display absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-3xl whitespace-nowrap transition-opacity [writing-mode:vertical-rl] rotate-180 lg:block ${i === open ? 'opacity-0' : ''}`}>{n.name}</span>
               </button>
-            </Reveal>
+            </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   )
 }

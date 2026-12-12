@@ -47,10 +47,10 @@ export default function Contact({ message, setMessage }) {
 
   return (
     <section id="contact" className="grid lg:grid-cols-2">
-      <div className="on-dark section-y gutter bg-brand text-white">
+      <div className="on-dark section-y gutter bg-raised text-white">
         <Reveal className="flex h-full flex-col justify-between gap-14">
           <div>
-            <Heading text="Contact" className="text-[clamp(1.6rem,3.6vw,2.75rem)]" />
+            <Heading text="Contact" className="text-[clamp(2.6rem,6.4vw,5.5rem)]" />
             <p className="mt-5 max-w-[40ch] text-white/80">Tell us what you are looking for, or what you are thinking of selling. Every conversation is private.</p>
           </div>
           <dl className="space-y-8">
@@ -70,7 +70,7 @@ export default function Contact({ message, setMessage }) {
         </Reveal>
       </div>
 
-      <div id="enquiry" className="section-y gutter scroll-mt-[72px] bg-white">
+      <div id="enquiry" className="section-y gutter scroll-mt-[72px] bg-night">
         <Reveal>
           <form onSubmit={submit} className="form-draw grid gap-x-8 gap-y-8 sm:grid-cols-2">
             <Field id="name" label="Name" className="sm:col-span-2">
@@ -88,7 +88,7 @@ export default function Contact({ message, setMessage }) {
                   <option value="" disabled>Select a range</option>
                   {budgets.map((b) => <option key={b}>{b}</option>)}
                 </select>
-                <svg viewBox="0 0 12 7" className="pointer-events-none absolute top-1/2 right-1 w-3 -translate-y-1/2 text-brand" fill="none" stroke="currentColor" aria-hidden="true"><path d="m.5.5 5.5 5.5L11.5.5" /></svg>
+                <svg viewBox="0 0 12 7" className="pointer-events-none absolute top-1/2 right-1 w-3 -translate-y-1/2 text-ivory" fill="none" stroke="currentColor" aria-hidden="true"><path d="m.5.5 5.5 5.5L11.5.5" /></svg>
               </div>
             </Field>
             <Field id="message" label="Message" className="sm:col-span-2">
@@ -96,9 +96,9 @@ export default function Contact({ message, setMessage }) {
             </Field>
             <div className="sm:col-span-2">
               <Button type="submit" variant="accent" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending' : 'Send Enquiry'}
+                {status === 'sending' ? 'Sending' : 'Send enquiry'}
               </Button>
-              <p role="status" className="mt-5 min-h-[1.8em] text-brand">{notes[status]}</p>
+              <p role="status" className="mt-5 min-h-[1.8em] text-ivory">{notes[status]}</p>
             </div>
           </form>
         </Reveal>

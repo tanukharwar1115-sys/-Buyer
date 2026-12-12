@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { agent } from './content.js'
+import { villaReady } from './ready.js'
 import { Letters, reducedMotion } from './ui.jsx'
 
 /* Opening film, about 13 seconds. Screens live in /public/reel: d-* are desktop
@@ -205,7 +206,7 @@ export default function Film({ onReveal, onDone }) {
     addEventListener('keydown', onKey)
 
     const images = [...stage.querySelectorAll('img')].map((img) => img.decode().catch(() => {}))
-    Promise.race([Promise.all(images), new Promise((done) => setTimeout(done, 4000))]).then(() => {
+    Promise.race([Promise.all([...images, villaReady.promise]), new Promise((done) => setTimeout(done, 4000))]).then(() => {
       if (cancelled) return
       setReady(true)
       last = performance.now()
@@ -252,7 +253,7 @@ export default function Film({ onReveal, onDone }) {
           {PHONE_SCROLL.map((names, i) => (
             <div key={i} data-film="turning" className={`${layer} h-[min(92vh,165vw)] rounded-[min(5.5vh,10vw)] [aspect-ratio:400/854] [transform-style:preserve-3d] ${i ? 'max-md:hidden' : ''}`}>
               <Slices />
-              <div className="absolute inset-0 overflow-hidden rounded-[inherit] border-[min(1.1vh,2vw)] border-[#0b0c0f] bg-white [transform:translateZ(1px)]">
+              <div className="absolute inset-0 overflow-hidden rounded-[inherit] border-[min(1.1vh,2vw)] border-[#0b0c0f] bg-night [transform:translateZ(1px)]">
                 <div data-film="turning-screen">{names.map((name) => <Screen key={name} name={`m-${name}`} />)}</div>
               </div>
             </div>
@@ -272,17 +273,17 @@ export default function Film({ onReveal, onDone }) {
           </div>
         </div>
 
-        <p data-film="name" className="letters is-in display optical-center absolute inset-x-0 top-[24%] text-[clamp(1.4rem,3.4vw,2.6rem)] md:top-[9%]">
+        <p data-film="name" className="letters is-in display text-center absolute inset-x-0 top-[24%] text-[clamp(1.4rem,3.4vw,2.6rem)] md:top-[9%]">
           <Letters text={agent.name} start={100} step={35} />
         </p>
         <div data-film="end" className="film-end absolute inset-0 flex flex-col items-center justify-center">
-          <p className="display optical-center text-[clamp(1.6rem,5vw,4rem)]">{agent.name}</p>
+          <p className="display text-center text-[clamp(1.6rem,5vw,4rem)]">{agent.name}</p>
           <span className="film-line mt-5 block h-px w-[min(60vw,420px)] bg-accent" />
-          <p className="label optical-center mt-5 text-white/80">Luxury Real Estate, {agent.city}</p>
+          <p className="label text-center mt-5 text-white/80">Luxury Real Estate, {agent.city}</p>
         </div>
       </div>
 
-      <button type="button" onClick={() => skip.current?.()} className="label absolute right-4 bottom-6 flex h-11 items-center rounded-full border border-white/40 bg-brand px-6 text-white transition-colors hover:bg-white hover:text-brand lg:right-12 lg:bottom-10">
+      <button type="button" onClick={() => skip.current?.()} className="label absolute right-4 bottom-6 flex h-11 items-center rounded-[3px] border border-ivory/40 bg-night px-6 text-white transition-colors hover:bg-night hover:text-ivory lg:right-12 lg:bottom-10">
         Skip
       </button>
     </div>
